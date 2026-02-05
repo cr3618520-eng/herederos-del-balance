@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Herederos del Balance</title>
+<style>
+body{
+font-family:Arial, sans-serif;
+background:#0f172a;
+color:#e5e7eb;
+padding:20px;
+}
+h1,h2{text-align:center}
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+margin:20px auto;
+max-width:600px;
+text-align:center;
+font-size:18px;
+}
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+}
+.activo{background:#22c55e}
+.pasivo{background:#ef4444}
+.capital{background:#3b82f6}
+textarea{
+width:100%;
+max-width:600px;
+margin:10px auto;
+display:block;
+border-radius:8px;
+padding:8px;
+}
+.status{text-align:center;margin-bottom:10px}
+.log{
+max-width:600px;
+margin:20px auto;
+background:#020617;
+padding:10px;
+border-radius:10px;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📊 Herederos del Balance</h1>
+<h2>Clasifica correctamente las cuentas</h2>
+
+<div class="status">
+Puntos: <span id="points">0</span> |
+Ronda: <span id="round">1</span>/10
+</div>
+
+<div class="card" id="card"></div>
+
+<textarea id="just" rows="3" placeholder="Explica por qué pertenece a Activo, Pasivo o Capital"></textarea>
+
+<div style="text-align:center">
+<button class="activo" onclick="answer('Activo')">Activo</button>
+<button class="pasivo" onclick="answer('Pasivo')">Pasivo</button>
+<button class="capital" onclick="answer('Capital')">Capital</button>
+</div>
+
+<div class="log" id="log"></div>
+
+<script>
+const cards=[
+{text:"Compraste equipo de cómputo",type:"Activo"},
+{text:"Clientes te deben dinero",type:"Activo"},
+{text:"Préstamo bancario",type:"Pasivo"},
+{text:"Sueldos pendientes",type:"Pasivo"},
+{text:"Aportación del dueño",type:"Capital"},
+{text:"Utilidades acumuladas",type:"Capital"},
+{text:"Dinero en caja",type:"Activo"},
+{text:"Compraste mercancía a crédito",type:"Pasivo"},
+{text:"Ganancias del mes",type:"Capital"},
+{text:"Mobiliario del negocio",type:"Activo"}
+];
+
+let round=0,points=0;
+
+function load(){
+if(round>=cards.length){
+document.getElementById("card").innerHTML=
+"🎉 Juego terminado<br>Puntos finales: "+points;
+return;
+}
+document.getElementById("card").innerHTML=cards[round].text;
+document.getElementById("round").innerText=round+1;
+document.getElementById("just").value="";
+}
+
+function answer(choice){
+let j=document.getElementById("just").value;
+if(j.length<10){
+alert("Debes justificar tu respuesta");
+return;
+}
+let correct=cards[round].type;
+if(choice===correct){
+points+=15;
+document.getElementById("log").innerHTML+=
+"✔ "+cards[round].text+" → "+choice+"<br>";
+}else{
+points-=10;
+document.getElementById("log").innerHTML+=
+"❌ "+cards[round].text+" era "+correct+"<br>";
+}
+document.getElementById("points").innerText=points;
+round++;
+load();
+}
+
+load();
+</script>
+
+</body>
+</html>
